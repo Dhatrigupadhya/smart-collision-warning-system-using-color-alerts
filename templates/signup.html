@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Smart Collision Warning System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="auth-container">
+        <div class="glass-panel auth-box">
+            <h2>REGISTER OPERATOR</h2>
+            
+            {% if error %}
+            <p class="error-msg">{{ error }}</p>
+            {% endif %}
+
+            <form action="{{ url_for('signup') }}" method="POST">
+                <div class="input-group">
+                    <label>Operator Name</label>
+                    <input type="text" name="username" required placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" required placeholder="operator@system.com">
+                </div>
+                <div class="input-group">
+                    <label>Access Code</label>
+                    <input type="password" name="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn">Create Profile</button>
+            </form>
+            <div class="auth-links">
+                <p>Existing operator? <a href="{{ url_for('login') }}">Access System</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

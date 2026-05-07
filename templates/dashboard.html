@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Smart Collision Warning</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="state-green">
+    <!-- Audio Init Overlay: Browsers require user interaction before playing audio/voice -->
+    <div id="audio-init-overlay">
+        <h2>System Audio Initialization Required</h2>
+        <p>Click the button below to activate the Driver Assistance System and enable voice/buzzer alerts.</p>
+        <button class="btn init-btn" onclick="startSystem()">ACTIVATE SENSORS</button>
+    </div>
+
+    <div class="dashboard-container">
+        <header class="glass-panel header">
+            <h1>SMART COLLISION WARNING SYSTEM</h1>
+            <div class="user-controls">
+                <span class="operator-name">Operator: <strong>{{ username }}</strong></span>
+                <a href="{{ url_for('logout') }}" class="logout-btn">DISCONNECT</a>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <!-- Camera Feed Section -->
+            <div class="glass-panel camera-feed">
+                <!-- 3D HUD Effect over the video -->
+                <div class="hud-overlay">
+                    <div class="hud-corner hud-tl"></div>
+                    <div class="hud-corner hud-tr"></div>
+                    <div class="hud-corner hud-bl"></div>
+                    <div class="hud-corner hud-br"></div>
+                    <div class="crosshair"></div>
+                </div>
+                <img src="{{ url_for('video_feed') }}" alt="Camera Feed">
+            </div>
+            
+            <!-- Status Panel -->
+            <div class="glass-panel status-panel">
+                <div id="level-box" class="status-box green">
+                    <h3>Threat Level</h3>
+                    <div id="level-value" class="value">GREEN</div>
+                </div>
+                
+                <div id="distance-box" class="status-box green">
+                    <h3>Estimated Distance</h3>
+                    <div id="distance-value" class="value">FAR</div>
+                </div>
+                
+                <div id="object-box" class="status-box green">
+                    <h3>Detected Target</h3>
+                    <div id="object-value" class="value">None</div>
+                </div>
+                
+                <div class="instructions">
+                    <strong>SYSTEM LOG:</strong><br>
+                    <span style="color:#4ade80">• GREEN:</span> Safe distance.<br>
+                    <span style="color:#fde047">• YELLOW:</span> Medium risk. Voice warning active.<br>
+                    <span style="color:#fca5a5">• RED:</span> Collision danger! Continuous buzzer.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        function startSystem() {
+            document.getElementById('audio-init-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('audio-init-overlay').style.display = 'none';
+            }, 500);
+            initAudio(); // Call function from script.js to initialize Web Audio API
+        }
+    </script>
+</body>
+</html>
